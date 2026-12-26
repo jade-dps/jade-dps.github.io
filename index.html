@@ -1207,7 +1207,7 @@ body:has(#partnerMenu:not([hidden])) #dock{visibility:hidden}
 
 /* Роли Ли Юэ, Шабаш, ВЭ */
 .heroPick>span:first-child{position:relative}
-.roleMark,.versionMark,.miniRite,.partyTraits summary b{display:inline-flex;align-items:center;justify-content:center;gap:4px;line-height:1.28;font-weight:700;letter-spacing:0;border-radius:6px;white-space:nowrap;vertical-align:middle}
+.roleMark,.miniRite,.partyTraits summary b{display:inline-flex;align-items:center;justify-content:center;gap:4px;line-height:1.28;font-weight:700;letter-spacing:0;border-radius:6px;white-space:nowrap;vertical-align:middle}
 .roleMark{--label:#c4cbd0;--tone:#232f3a;background:var(--tone);color:var(--label);border:1px solid color-mix(in srgb,var(--label) 37%,transparent);padding:3px 7px;font-size:12px}
 .roleMark.yin{--label:#a6e5ff;--tone:#0f3046}
 .roleMark.yang{--label:#ffda8d;--tone:#402a16}
@@ -1242,7 +1242,6 @@ body:has(#partnerMenu:not([hidden])) #dock{visibility:hidden}
  .portrait .roleMark.dual{font-size:8px;letter-spacing:-.02em}
 }
 }
-.versionMark{border:1px solid #ffcc7340;color:#ffcf80;background:#ffb7520c;font-size:10px;padding:1px 4px}
 .miniRite{background:#c082ff18;color:#dab4fe;padding:1px 5px;font-size:11px;margin-left:auto}
 .actLabel{flex-wrap:wrap}
 .actLabel>.miniRite svg{margin-top:-1px}
@@ -1274,7 +1273,6 @@ body:has(#partnerMenu:not([hidden])) #dock{visibility:hidden}
 .facets button:hover{border-color:#b4d7e088;color:white}
 .note.rowNote{color:#d0e3ef}
 .note.rowNote+.note{margin-top:9px}
-.paperMeta:has(.versionMark){flex-wrap:wrap}
 #detail .source .links{flex-wrap:wrap;row-gap:6px}
 #detail .source .links a{white-space:normal;overflow-wrap:anywhere}
 #detail .source .links .ic{flex-shrink:0}
@@ -1309,8 +1307,6 @@ body:has(#partnerMenu:not([hidden])) #dock{visibility:hidden}
 .partyTraits summary{margin:0}
 #detail .actLabel .miniRite{display:none}
 .partyTraits[open]>div>p strong{color:#ebf3fa}
-#detail .versionMark{font-size:10px}
-@media(min-width:691px){#detail.reader .versionMark{display:none}}
 @media(max-width:690px){.roleProfile{margin:10px 16px 3px}}
 
 #newBatch{display:inline-flex;align-items:center;font-size:inherit;color:var(--jade);font-weight:700;gap:3px;padding:3px 7px;line-height:1.28;background:#75f6db10;border:1px solid #6dffe52b;border-radius:6px;min-width:0}
@@ -2627,7 +2623,7 @@ body:has(#partnerMenu:not([hidden])) #dock{visibility:hidden}
 <template id="about">
 <div class="explain"><h3>Как читать расчёты</h3>
 <p>В архиве 58 материалов из 31 публикаций в X и видео The Genshin Scientist. В карточках TGS ссылка открывает ролик на нужной секунде. Даты и время указаны по Гринвичу (UTC+0).</p>
-<p><strong>Только V2</strong> оставляет расчёты с пометкой 7.4 V2 в оригинале или в публикации автора. Их 67 из 109. <strong>V?</strong> означает, что номер беты не указан. Дата публикации сама по себе его не подтверждает.</p>
+<p><strong>Только V2</strong> оставляет расчёты с пометкой 7.4 V2 в оригинале или в публикации автора. Их 67 из 109.</p>
 <p>Всего <strong>109 расчётов</strong> для 42 составов. Одна команда может встречаться несколько раз с разными созвездиями, оружием и ротацией. При подсчёте составов порядок героев и экипировка не учитываются.</p>
 <h3>Энергия и усиления</h3>
 <p><strong>ВЭ</strong> — восстановление энергии (ER) каждого героя в этом расчёте. Значок «≈» означает оценку автора. Если автор не указал ВЭ, поле скрыто. Фильтр «С ВЭ» оставит карточки с этими данными.</p>
@@ -2742,12 +2738,10 @@ for(const button of [...$$('[data-unit],.heroPick[data-hero]'),...$$('template[i
  button.querySelector('.portrait, :scope > span:first-child')?.insertAdjacentHTML('beforeend',heroTag(name));
 }
 for(const r of R){
- const node=cards[r.i],g=groupFor(r),p=D[r.p];
+ const node=cards[r.i],g=groupFor(r);
  node.querySelectorAll('.player').forEach((el,i)=>el.insertAdjacentHTML('beforeend',energyTag(r,i)));
  if(g.hex)node.querySelector('.actLabel')?.insertAdjacentHTML('beforeend',`<span class="miniRite" title="${esc(g.witches.join(' + '))} · выполнено условие по составу">${witchHat}Шабаш</span>`);
- if(p.unversioned)node.querySelector('.by').insertAdjacentHTML('beforeend','<small class="versionMark" title="Автор не указал номер беты" aria-label="Бета не указана">V?</small>');
 }
-for(const p of D)if(p.unversioned)papers[p.i].querySelector('.paperMeta').insertAdjacentHTML('beforeend','<small class="versionMark" title="Бета не указана">V?</small>');
 const crew=r=>cards[r.i].querySelector('.squad').outerHTML+roleSummary(r);
 
 
@@ -3391,7 +3385,7 @@ function showRank(p,j,nav,source,meta){
   <div id="rankPanel">${rankPanel(p,j,rk.groups[j].base)}</div>
   ${p.rot?`<p class="rankRot"><b>Ротация</b> ${esc(p.rot)}</p>`:''}
   <p class="note">${esc(rk.note||p.note)}</p></div>`;
- popup('reader rankReader',toolbar(`Рейтинг <span>${rk.sheets?'Бета не указана':p.unversioned?'7.4':'7.4 BETA V2'}</span>`,nav)+`<div class="detailBody">${source}${content}</div>`);
+ popup('reader rankReader',toolbar(`Рейтинг <span>${rk.sheets||p.unversioned?'7.4':'7.4 BETA V2'}</span>`,nav)+`<div class="detailBody">${source}${content}</div>`);
 }
 function changeRank(a){
  const p=D[focusId],switching='rgroup' in a,j=+(switching?a.rgroup:a.squadindex),group=p.ranking.groups[j];
@@ -3539,7 +3533,7 @@ function compare(){
  const items=selected.map(r=>{
    const p=D[r.p],diff=r.dps-ref, sign=diff>0?'+':diff<0?'−':'',isBase=r.i===base;
    const delta=isBase?'База сравнения':sign+fmt(Math.abs(diff))+' DPS  ·  '+sign+(Math.abs(diff)*100/ref).toFixed(2).replace('.',',')+'%';
-   return `<section class="cmp ${r.team[0][3]} ${isBase?'base':''}"><div class="paperMeta">${authorLink(p.author)}${p.day} · ${p.time}${p.unversioned?'<small class="versionMark" title="Автор не указал номер беты">V?</small>':''}<button class="square" data-remove="${r.i}" aria-label="Убрать из сравнения">${ico('x')}</button></div>
+   return `<section class="cmp ${r.team[0][3]} ${isBase?'base':''}"><div class="paperMeta">${authorLink(p.author)}${p.day} · ${p.time}<button class="square" data-remove="${r.i}" aria-label="Убрать из сравнения">${ico('x')}</button></div>
      <div class="value"><strong>${fmt(r.dps)}</strong><span>DPS</span></div>
      <div class="delta ${diff>0?'plus':diff<0?'minus':''}">${delta}</div><div class="track" style="--w:${r.dps/hi*100}%"></div>
      <h3>${esc(r.title)}</h3>${crew(r)}
@@ -3567,7 +3561,7 @@ function showItem(rowIndex=undefined){
  const links=[r.sourceLink?href(r.sourceLink,'Подробный расчёт')+href(p.url,'Сводная таблица'):p.url?href(p.url,p.at?'YouTube · '+p.at:'Оригинал в X'):href($('#image'+p.i).src,'Оригинал AkelaTC'),...p.extra.filter(([,url])=>url!==r.sourceLink).map(([label,url])=>href(url,label))].join('');
  const img=(k,t)=>`<button class="sheet" data-zoom="${k}${p.i}" aria-label="Увеличить изображение"><img alt="${esc(t)}" src="${k==='image'&&r.sourceImage?r.sourceImage:$('#'+k+p.i).src}"><span>${ico('expand')} Увеличить</span></button>`;
  const source=`<div class="source">${img('image',p.title)}${p.second?img('extra','Наложение элементов'):''}<div class="links">${links}</div><div class="proof">${p.unversioned?esc(p.proof):"7.4 Beta V2 · версия указана "+esc(p.proof)}${p.criteria?.proof?`<span class="calcProof">${esc(p.criteria.proof)}</span>`:""}</div></div>`;
- const meta=`<div class="paperMeta">${authorLink(p.author)}<b>${ranking?rankName(p):p.kind}</b>${ranking?'':calcTags(p)}${p.unversioned?'<small class="versionMark" title="Автор не указал номер беты">V?</small>':''}<time>${p.addedOnly?'Добавлено ':''}${p.day} · ${p.time} UTC+0</time></div>`;
+ const meta=`<div class="paperMeta">${authorLink(p.author)}<b>${ranking?rankName(p):p.kind}</b>${ranking?'':calcTags(p)}<time>${p.addedOnly?'Добавлено ':''}${p.day} · ${p.time} UTC+0</time></div>`;
  if(ranking)return showRank(p,groupIndex,nav,source,meta);
  let main='';
  if(r.dps){
@@ -3587,7 +3581,7 @@ function showItem(rowIndex=undefined){
  const paired=p.pairedRank!=null?`<button class="rankPairLink" data-paired="${p.pairedRank}">${ico('compare')} Сравнить два комплекта ${ico('right')}</button>`:'';
  const extraInfo=p.guide?`<button class="rankOrig" data-zoom="image${p.i}">${ico('expand')} Открыть оригинал</button>${liyueGuide(p)}`:`${paired}${r.rowNote?`<p class="note rowNote">${esc(r.rowNote)}</p>`:""}<p class="note">${esc(p.note)}</p>`;
  const txt=`<div class="info ${r.team[0][3]}">${meta}${main}${extraInfo}</div>`;
- popup('reader',toolbar(`${p.guide?'Памятка':isGallery?'Таблица':'Расчёт'} <span>${p.unversioned?"Бета не указана":"7.4 BETA V2"}</span>`,nav)+`<div class="detailBody ${isGallery&&!p.guide?'paperFirst':''}">${source}${txt}${sections}</div>`);
+ popup('reader',toolbar(`${p.guide?'Памятка':isGallery?'Таблица':'Расчёт'} <span>${p.unversioned?"7.4":"7.4 BETA V2"}</span>`,nav)+`<div class="detailBody ${isGallery&&!p.guide?'paperFirst':''}">${source}${txt}${sections}</div>`);
  pickState();
 }
 function step(n){
